@@ -63,7 +63,9 @@ async function loadDashboard() {
             username
         );
 
-
+        await loadAnalytics(
+            username
+        );
         showStatus(
             "Profile loaded successfully."
         );
@@ -238,7 +240,177 @@ async function loadContestPerformance(
 
 }
 
+async function loadAnalytics(
+    username
+) {
 
+    const response =
+        await fetch(
+            `/api/users/${encodeURIComponent(username)}/analytics`
+        );
+
+
+    if (!response.ok) {
+
+        throw await getApiError(
+            response,
+            "Unable to load analytics."
+        );
+
+    }
+
+
+    const data =
+        await response.json();
+
+
+    displayAnalytics(
+        data
+    );
+
+}
+
+
+function displayAnalytics(
+    data
+) {
+
+    document.getElementById(
+        "average-rating"
+    ).textContent =
+        data.average_rating !== null &&
+        data.average_rating !== undefined
+            ? Number(
+                data.average_rating
+            ).toLocaleString()
+            : "-";
+
+
+    const overallChange =
+        data.rating_change_overall;
+
+
+    const overallChangeElement =
+        document.getElementById(
+            "overall-rating-change"
+        );
+
+
+    overallChangeElement.textContent =
+        overallChange !== null &&
+        overallChange !== undefined
+            ? formatRatingChange(
+                overallChange
+            )
+            : "-";
+
+
+    document.getElementById(
+        "rating-volatility"
+    ).textContent =
+        data.rating_volatility !== null &&
+        data.rating_volatility !== undefined
+            ? Number(
+                data.rating_volatility
+            ).toLocaleString(
+                undefined,
+                {
+                    maximumFractionDigits: 2
+                }
+            )
+            : "-";
+
+
+    document.getElementById(
+        "recent-trend"
+    ).textContent =
+        data.recent_trend
+            ? data.recent_trend
+            : "-";
+
+
+    document.getElementById(
+        "rating-increases"
+    ).textContent =
+        formatNumber(
+            data.rating_increases
+        );
+
+
+    document.getElementById(
+        "rating-decreases"
+    ).textContent =
+        formatNumber(
+            data.rating_decreases
+        );
+
+
+    displayBestContest(
+        data.best_contest
+    );
+
+
+    displayWorstContest(
+        data.worst_contest
+    );
+
+}
+function displayBestContest(
+    contest
+) {
+
+    const element =
+        document.getElementById(
+            "best-contest"
+        );
+
+
+    if (!contest) {
+
+        element.textContent =
+            "-";
+
+        return;
+
+    }
+
+
+    element.textContent =
+        `${contest.name || "-"} — ` +
+        `Rank: ${formatNumber(contest.rank)} — ` +
+        `Rating: ${formatRatingChange(
+            contest.rating_change
+        )}`;
+
+}
+function displayWorstContest(
+    contest
+) {
+
+    const element =
+        document.getElementById(
+            "worst-contest"
+        );
+
+
+    if (!contest) {
+
+        element.textContent =
+            "-";
+
+        return;
+
+    }
+
+
+    element.textContent =
+        `${contest.name || "-"} — ` +
+        `Rank: ${formatNumber(contest.rank)} — ` +
+        `Rating: ${formatRatingChange(
+            contest.rating_change
+        )}`;
+
+}
 /* =========================================================
    DISPLAY CONTEST PERFORMANCE
 ========================================================= */
@@ -265,13 +437,7 @@ function displayContestPerformance(
         data.average_rank !== undefined
             ? Number(
                 data.average_rank
-            ).toLocaleString(
-                undefined,
-                {
-                    maximumFractionDigits: 2
-                }
-            )
-            : "-";
+            ).toLocaleString(): "-";
 
 
     document.getElementById(

@@ -20,7 +20,14 @@ from app.services.platforms.registry import (
 
 def normalize_date(date_value):
 
-    if isinstance(date_value, int):
+    if isinstance(
+        date_value,
+        (int, float)
+    ):
+
+        if date_value > 10_000_000_000:
+
+            date_value /= 1000
 
         return datetime.fromtimestamp(
             date_value

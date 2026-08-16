@@ -10,7 +10,7 @@ class ContestSummary(BaseModel):
 
 
 class Analytics(BaseModel):
-
+    platform : str
     username: str
 
     current_rating: int
@@ -18,7 +18,7 @@ class Analytics(BaseModel):
     contests_participated: int
 
     best_rank: Optional[int]
-    average_rank: Optional[float]
+    average_rank: Optional[int]
 
     rating_increases: int
     rating_decreases: int

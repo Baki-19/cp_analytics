@@ -54,8 +54,8 @@ def get_contest_performance(
     )
 
 
-    average_rank = (
-        sum(valid_ranks) / len(valid_ranks)
+    average_rank = (round(
+        sum(valid_ranks) / len(valid_ranks))
         if valid_ranks
         else None
     )

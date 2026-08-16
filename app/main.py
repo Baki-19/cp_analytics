@@ -16,9 +16,7 @@ from app.api.routes.rating_history import (
 from app.api.routes.compare import (
     router as compare_router
 )
-from app.api.routes.problem_analytics import (
-    router as problem_analytics_router
-)
+
 from app.api.routes.contest_performance import (
     router as contest_performance_router
 )
@@ -69,9 +67,7 @@ app.include_router(
     compare_router
 )
 
-app.include_router(
-    problem_analytics_router
-)
+
 
 app.include_router(
     contest_performance_router

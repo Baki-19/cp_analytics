@@ -9,9 +9,9 @@ class ContestPerformancePoint(BaseModel):
 
     date: str
 
-    rating: float
+    rating: int
 
-    rating_change: Optional[float]
+    rating_change: Optional[int]
 
     rank: Optional[int]
 

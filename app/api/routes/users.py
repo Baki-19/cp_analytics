@@ -7,9 +7,7 @@ from app.repositories.user_repository import (
     get_user_by_username
 )
 
-from app.services.profile_service import (
-    refresh_profile
-)
+
 
 
 router = APIRouter()
@@ -66,24 +64,3 @@ def get_user(
     }
 
 
-@router.post(
-    "/api/users/{username}/refresh"
-)
-def refresh_user(
-    username: str,
-    db: Session = Depends(get_db)
-):
-
-    data = refresh_profile(
-        username,
-        db
-    )
-
-    if data is None:
-
-        raise HTTPException(
-            status_code=404,
-            detail="User not found"
-        )
-
-    return data

@@ -115,8 +115,7 @@ def calculate_analytics(
     average_rank = (
 
         round(
-            sum(ranks) / len(ranks),
-            2
+            sum(ranks) / len(ranks)
         )
 
         if ranks
@@ -151,8 +150,8 @@ def calculate_analytics(
     average_rating = (
 
         round(
-            sum(ratings) / len(ratings),
-            2
+            sum(ratings) / len(ratings)
+
         )
 
         if ratings
@@ -188,47 +187,23 @@ def calculate_analytics(
     # OVERALL RATING CHANGE
     # =========================================
 
-    if len(ratings) >= 2:
-
-        rating_change_overall = (
-            ratings[-1] - ratings[0]
-        )
-
-    else:
-
-        rating_change_overall = 0
+    rating_change_overall = sum(
+        rating_changes
+    )
 
 
     # =========================================
     # RATING VOLATILITY
     # =========================================
 
-    non_zero_changes = [
-
-        change
-
-        for change in rating_changes
-
-        if change != 0
-
-    ]
-
-
-    if len(non_zero_changes) >= 2:
+    if len(rating_changes) >= 2:
 
         rating_volatility = round(
-
             statistics.pstdev(
-                non_zero_changes
+                rating_changes
             ),
-
             2
-
         )
-
-    elif len(non_zero_changes) == 1:
-
-        rating_volatility = 0.0
 
     else:
 
