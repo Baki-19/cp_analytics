@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CP Analytics</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+
+        <h1>
+            CP Analytics
+        </h1>
+
+        <p>
+            CodeChef Competitive Programming Analytics
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         PROFILE SEARCH
+    ====================================================== -->
+
+    <section class="panel">
+
+        <div class="search-section">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter CodeChef username"
+            >
+
+            <button
+                id="load-button"
+                onclick="loadDashboard()"
+            >
+                Load Profile
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROFILE OVERVIEW
+    ====================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Profile Overview
+            </h2>
+
+            <p>
+                CodeChef profile summary
+            </p>
+
+        </div>
+
+
+        <div class="profile-grid">
+
+
+            <div class="profile-card">
+
+                <span>
+                    Username
+                </span>
+
+                <strong id="profile-username">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <span>
+                    Current Rating
+                </span>
+
+                <strong id="profile-rating">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <span>
+                    Max Rating
+                </span>
+
+                <strong id="profile-max-rating">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <span>
+                    Global Rank
+                </span>
+
+                <strong id="profile-global-rank">
+                    -
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTEST PERFORMANCE
+    ====================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Contest Performance
+            </h2>
+
+            <p>
+                Performance across CodeChef contests
+            </p>
+
+        </div>
+
+
+        <div class="performance-grid">
+
+
+            <div class="performance-card">
+
+                <span>
+                    Best Rank
+                </span>
+
+                <strong id="best-rank">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="performance-card">
+
+                <span>
+                    Average Rank
+                </span>
+
+                <strong id="average-rank">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="performance-card">
+
+                <span>
+                    Best Rating
+                </span>
+
+                <strong id="best-rating">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="performance-card">
+
+                <span>
+                    Highest Rating Gain
+                </span>
+
+                <strong id="highest-rating-gain">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="performance-card">
+
+                <span>
+                    Positive Changes
+                </span>
+
+                <strong id="positive-changes">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="performance-card">
+
+                <span>
+                    Negative Changes
+                </span>
+
+                <strong id="negative-changes">
+                    -
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         RATING PROGRESSION
+    ====================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Rating Progression
+            </h2>
+
+            <p>
+                CodeChef rating over time
+            </p>
+
+        </div>
+
+
+        <div class="rating-progression-container">
+
+            <canvas
+                id="rating-progression-chart"
+            ></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTEST HISTORY
+    ====================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Contest History
+            </h2>
+
+            <p>
+                Detailed CodeChef contest performance
+            </p>
+
+        </div>
+
+
+        <div class="contest-history-container">
+
+            <table class="contest-history-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Contest
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Rating
+                        </th>
+
+                        <th>
+                            Change
+                        </th>
+
+                        <th>
+                            Rank
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="contest-history-body">
+
+                    <tr>
+
+                        <td colspan="5">
+                            No contest data available.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         COMPARE PROFILES
+    ====================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Compare Profiles
+            </h2>
+
+            <p>
+                Search two CodeChef profiles before comparing them
+            </p>
+
+        </div>
+
+
+        <div class="compare-grid">
+
+
+            <!-- PROFILE 1 -->
+
+            <div class="compare-profile">
+
+                <h3>
+                    Profile 1
+                </h3>
+
+
+                <p class="compare-platform">
+                    CodeChef
+                </p>
+
+
+                <label
+                    for="compare-username-1"
+                >
+                    Username
+                </label>
+
+
+                <input
+                    type="text"
+                    id="compare-username-1"
+                    placeholder="Enter CodeChef username"
+                >
+
+
+                <button
+                    id="search-profile-1"
+                    onclick="searchCompareProfile(1)"
+                >
+                    Search Profile 1
+                </button>
+
+
+                <div
+                    id="compare-profile-1-status"
+                    class="status"
+                ></div>
+
+            </div>
+
+
+            <!-- PROFILE 2 -->
+
+            <div class="compare-profile">
+
+                <h3>
+                    Profile 2
+                </h3>
+
+
+                <p class="compare-platform">
+                    CodeChef
+                </p>
+
+
+                <label
+                    for="compare-username-2"
+                >
+                    Username
+                </label>
+
+
+                <input
+                    type="text"
+                    id="compare-username-2"
+                    placeholder="Enter CodeChef username"
+                >
+
+
+                <button
+                    id="search-profile-2"
+                    onclick="searchCompareProfile(2)"
+                >
+                    Search Profile 2
+                </button>
+
+
+                <div
+                    id="compare-profile-2-status"
+                    class="status"
+                ></div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- COMPARE BUTTON -->
+
+        <button
+            id="compare-button"
+            onclick="compareProfiles()"
+            disabled
+        >
+            Compare
+        </button>
+
+
+        <!-- COMPARE STATUS -->
+
+        <div
+            id="compare-status"
+            class="status"
+        ></div>
+
+
+        <!-- COMPARE RESULTS -->
+
+        <div
+            id="compare-results"
+            class="compare-results"
+        ></div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         STATUS
+    ====================================================== -->
+
+    <div
+        id="status"
+        class="status"
+    ></div>
+
+
+</div>
+
+
+<!-- =====================================================
+     CHART.JS
+====================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js"
+></script>
+
+
+<!-- =====================================================
+     APPLICATION JAVASCRIPT
+====================================================== -->
+
+<script
+    src="/static/app.js"
+></script>
+
+
+</body>
+
+</html>

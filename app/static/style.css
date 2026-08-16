@@ -1,0 +1,764 @@
+/* =========================================================
+   GENERAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f6f8;
+
+    color: #1f2937;
+
+}
+
+
+.container {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 40px 0;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+
+    margin-bottom: 30px;
+
+}
+
+
+.header h1 {
+
+    margin: 0 0 8px;
+
+    font-size: 32px;
+
+}
+
+
+.header p {
+
+    margin: 0;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   PANEL
+========================================================= */
+
+.panel {
+
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.08);
+
+}
+
+
+.panel-header {
+
+    margin-bottom: 25px;
+
+}
+
+
+.panel-header h2 {
+
+    margin: 0 0 8px;
+
+}
+
+
+.panel-header p {
+
+    margin: 0;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-section {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+
+.search-section input {
+
+    flex: 1;
+
+    padding:
+        12px 14px;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+}
+
+
+.search-section button {
+
+    padding:
+        12px 20px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+
+
+.search-section button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+}
+
+
+/* =========================================================
+   PROFILE OVERVIEW
+========================================================= */
+
+.profile-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.profile-card {
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    background: #f5f5f5;
+
+}
+
+
+.profile-card span {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+
+    color: #6b7280;
+
+}
+
+
+.profile-card strong {
+
+    font-size: 25px;
+
+}
+
+
+/* =========================================================
+   CONTEST PERFORMANCE
+========================================================= */
+
+.performance-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.performance-card {
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    background: #f5f5f5;
+
+}
+
+
+.performance-card span {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+
+    color: #6b7280;
+
+}
+
+
+.performance-card strong {
+
+    font-size: 25px;
+
+}
+
+
+/* =========================================================
+   RATING PROGRESSION
+========================================================= */
+
+.rating-progression-container {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 400px;
+
+}
+
+
+/* =========================================================
+   CONTEST HISTORY
+========================================================= */
+
+.contest-history-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.contest-history-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+
+}
+
+
+.contest-history-table thead,
+.contest-history-table tbody {
+
+    display: block;
+
+    width: 100%;
+
+}
+
+
+.contest-history-table thead tr,
+.contest-history-table tbody tr {
+
+    display: grid;
+
+    grid-template-columns:
+        2.8fr
+        1.4fr
+        1fr
+        1fr
+        1fr;
+
+    column-gap: 90px;
+
+    width: 100%;
+
+}
+
+
+.contest-history-table th {
+
+    padding:
+        13px 0;
+
+    text-align: left;
+
+    background: #f5f5f5;
+
+    color: #6b7280;
+
+    font-weight: 600;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+}
+
+
+.contest-history-table td {
+
+    padding:
+        13px 0;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+}
+
+
+.contest-history-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+.contest-history-table tbody tr:hover {
+
+    background: #f9fafb;
+
+}
+
+
+.contest-history-table td[colspan="5"] {
+
+    grid-column:
+        1 / -1;
+
+    text-align: center;
+
+}
+
+
+.rating-positive {
+
+    font-weight: 600;
+
+}
+
+
+.rating-negative {
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   COMPARE PROFILES
+========================================================= */
+
+.compare-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.compare-profile {
+
+    padding: 20px;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+}
+
+
+.compare-profile h3 {
+
+    margin:
+        0 0 8px;
+
+}
+
+
+.compare-platform {
+
+    margin:
+        0 0 18px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #6b7280;
+
+}
+
+
+.compare-profile label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+
+    color: #374151;
+
+}
+
+
+.compare-profile input {
+
+    width: 100%;
+
+    padding:
+        11px 12px;
+
+    margin-bottom: 12px;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+}
+
+
+.compare-profile button {
+
+    padding:
+        10px 15px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+
+.compare-profile button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+}
+
+
+#compare-button {
+
+    padding:
+        12px 25px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+
+
+#compare-button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+}
+
+
+/* =========================================================
+   COMPARISON RESULTS
+========================================================= */
+
+.comparison-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    margin-top: 25px;
+
+}
+
+
+.comparison-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+
+}
+
+
+.comparison-table th {
+
+    padding:
+        15px 25px;
+
+    text-align: left;
+
+    background: #f5f5f5;
+
+    color: #6b7280;
+
+    font-weight: 600;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+}
+
+
+.comparison-table td {
+
+    padding:
+        15px 25px;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+}
+
+
+.comparison-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+.comparison-table tbody tr:hover {
+
+    background: #f9fafb;
+
+}
+
+
+.comparison-better {
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   COMPARISON SUMMARY
+========================================================= */
+
+.comparison-summary {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
+
+.comparison-summary-card {
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    background: #f5f5f5;
+
+}
+
+
+.comparison-summary-card span {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+
+    color: #6b7280;
+
+}
+
+
+.comparison-summary-card strong {
+
+    font-size: 18px;
+
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status {
+
+    margin-top: 10px;
+
+    color: #374151;
+
+}
+
+
+.status.error {
+
+    color: #dc2626;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 750px) {
+
+    .profile-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .performance-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .compare-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .search-section {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .search-section button {
+
+        width: 100%;
+
+    }
+
+
+    .contest-history-table {
+
+        min-width: 750px;
+
+    }
+
+
+    .contest-history-table thead tr,
+    .contest-history-table tbody tr {
+
+        column-gap: 30px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .profile-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .performance-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .comparison-summary {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
